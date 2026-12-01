@@ -10,7 +10,7 @@ SELECT
     'Soy Franco Tomas Rodriguez, estudiante interesado en la programación, el desarrollo de software y las nuevas tecnologías. Me considero una persona autodidacta, curiosa y con iniciativa para aprender y desarrollar nuevos proyectos.',
     'Continuar desarrollando mis habilidades tecnológicas, participar en nuevos proyectos y construir soluciones digitales que combinen creatividad, funcionalidad e innovación.',
     'd48330381@alumnos.itr.edu.ar',
-    'https://github.com/francorodriguez',
+    'https://github.com/tomirodriii',
     'Córdoba, Argentina',
     'cv.pdf'
 FROM usuarios
