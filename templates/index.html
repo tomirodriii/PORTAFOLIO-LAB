@@ -1,0 +1,492 @@
+﻿
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<section id="inicio" class="section hero">
+    <div class="container hero-content">
+
+        <div class="hero-text">
+            <p class="subtitle">Hola, soy</p>
+
+            <h1>{{ perfil.nombre_completo if perfil and perfil.nombre_completo else "Franco Tomas Rodriguez" }}</h1>
+
+            <h2>{{ perfil.titulo if perfil and perfil.titulo else "Desarrollador Junior" }}</h2>
+
+            <p class="intro" style="white-space: pre-line;">
+                {{ perfil.presentacion if perfil and perfil.presentacion else "Estudiante de Técnico en Programación interesado en el desarrollo de software y las nuevas tecnologías." }}
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#proyectos" class="btn btn-primary">
+                    Ver proyectos
+                </a>
+
+                <a href="#contacto" class="btn btn-secondary">
+                    Contactarme
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+<section id="sobre-mi" class="section">
+    <div class="container">
+
+        <h2 class="section-title">Sobre mí</h2>
+
+        <div class="card about-card">
+
+            {% if perfil and (perfil.sobre_mi or perfil.objetivo) %}
+
+                {% if perfil.sobre_mi %}
+                <p class="about-text" style="white-space: pre-line;">
+                    {{ perfil.sobre_mi }}
+                </p>
+                {% endif %}
+
+                {% if perfil.objetivo %}
+                <p class="about-text" style="white-space: pre-line;">
+                    {{ perfil.objetivo }}
+                </p>
+                {% endif %}
+
+            {% else %}
+
+                <p>
+                    Soy Franco Tomas Rodriguez, estudiante interesado en
+                    la programación, el desarrollo de software y las nuevas
+                    tecnologías. Me considero una persona autodidacta,
+                    curiosa y con iniciativa para aprender y desarrollar
+                    nuevos proyectos.
+                </p>
+
+                <p>
+                    Tengo conocimientos en Python, desarrollo web y bases
+                    de datos, y he trabajado en proyectos utilizando
+                    tecnologías como Flask y Django. También tengo interés
+                    en el diseño, los negocios digitales y los
+                    emprendimientos, áreas en las que busco seguir creciendo
+                    y adquiriendo experiencia.
+                </p>
+
+                <p>
+                    Mi objetivo es continuar desarrollando mis habilidades
+                    tecnológicas, participar en nuevos proyectos y construir
+                    soluciones digitales que combinen creatividad,
+                    funcionalidad e innovación.
+                </p>
+
+            {% endif %}
+
+        </div>
+    </div>
+</section>
+
+
+
+<section id="tecnologias" class="section section-alt">
+    <div class="container">
+
+        <h2 class="section-title">Tecnologías</h2>
+
+        <p class="section-description">
+            Lenguajes y herramientas que utilizo y estudio.
+        </p>
+
+        <div class="grid tech-grid">
+
+            {% if tecnologias %}
+
+                {% for t in tecnologias %}
+
+                <div class="card tech-card{% if t.estado == "Aprendiendo" %} learning{% endif %}">
+
+                    <i class="{{ t.icono or 'fa-solid fa-code' }}"></i>
+
+                    <h3>{{ t.nombre }}</h3>
+
+                    {% if t.estado == "Aprendiendo" %}
+                        <span class="badge">Aprendiendo</span>
+                    {% endif %}
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="card tech-card">
+                    <i class="fa-brands fa-python"></i>
+                    <h3>Python</h3>
+                </div>
+
+                <div class="card tech-card">
+                    <i class="fa-brands fa-html5"></i>
+                    <h3>HTML</h3>
+                </div>
+
+                <div class="card tech-card">
+                    <i class="fa-brands fa-css3-alt"></i>
+                    <h3>CSS</h3>
+                </div>
+
+                <div class="card tech-card">
+                    <i class="fa-brands fa-js"></i>
+                    <h3>JavaScript</h3>
+                </div>
+
+                <div class="card tech-card">
+                    <i class="fa-solid fa-flask"></i>
+                    <h3>Flask</h3>
+                </div>
+
+                <div class="card tech-card">
+                    <i class="fa-solid fa-code"></i>
+                    <h3>Django</h3>
+                </div>
+
+                <div class="card tech-card">
+                    <i class="fa-brands fa-git-alt"></i>
+                    <h3>Git</h3>
+                </div>
+
+                <div class="card tech-card">
+                    <i class="fa-brands fa-github"></i>
+                    <h3>GitHub</h3>
+                </div>
+
+                <div class="card tech-card">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <h3>Flet</h3>
+                </div>
+
+                <div class="card tech-card learning">
+                    <i class="fa-solid fa-database"></i>
+                    <h3>MySQL</h3>
+                    <span class="badge">Aprendiendo</span>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+</section>
+
+
+
+<section id="proyectos" class="section">
+    <div class="container">
+
+        <h2 class="section-title">Proyectos</h2>
+
+        <p class="section-description">
+            Algunos proyectos realizados. Se pueden gestionar desde
+            el panel de administración.
+        </p>
+
+        <div class="grid projects-grid">
+
+            {% if proyectos %}
+
+                {% for p in proyectos %}
+
+                <article class="card project-card{% if p.destacado %} destacado{% endif %}">
+
+                    {% if p.imagen %}
+                    <img
+                        src="{{ url_for('static', filename='img/' ~ p.imagen) }}"
+                        alt="{{ p.titulo }}"
+                        class="project-image"
+                    >
+                    {% endif %}
+
+                    <h3>{{ p.titulo }}</h3>
+
+                    <p>
+                        {{ p.descripcion or "Sin descripción." }}
+                    </p>
+
+                    {% if p.repositorio_url %}
+
+                    <a
+                        href="{{ p.repositorio_url }}"
+                        target="_blank"
+                        rel="noopener"
+                        class="link-project"
+                    >
+                        <i class="fa-brands fa-github"></i>
+                        Ver en GitHub
+                    </a>
+
+                    {% endif %}
+
+                    {% if p.demo_url %}
+
+                    <a
+                        href="{{ p.demo_url }}"
+                        target="_blank"
+                        rel="noopener"
+                        class="link-project"
+                    >
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Ver demo
+                    </a>
+
+                    {% endif %}
+
+                </article>
+
+                {% endfor %}
+
+            {% else %}
+
+                <article class="card project-card">
+
+                    <h3>Proyecto en desarrollo</h3>
+
+                    <p>
+                        Espacio reservado para mostrar proyectos personales
+                        y académicos con su descripción y tecnologías.
+                    </p>
+
+                    <a
+                        href="https://github.com/francorodriguez"
+                        target="_blank"
+                        rel="noopener"
+                        class="link-project"
+                    >
+                        <i class="fa-brands fa-github"></i>
+                        Ver en GitHub
+                    </a>
+
+                </article>
+
+            {% endif %}
+
+        </div>
+    </div>
+</section>
+
+
+
+<section id="formacion" class="section section-alt">
+    <div class="container">
+
+        <h2 class="section-title">Formación</h2>
+
+        {% if formaciones %}
+
+            {% for f in formaciones %}
+
+            <div class="card formation-card" style="margin-bottom:1rem;">
+
+                <h3>
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    {{ f.institucion }}
+                </h3>
+
+                <p>
+                    <strong>Título:</strong> {{ f.titulo }}
+                </p>
+
+                {% if f.descripcion %}
+                    <p style="white-space: pre-line;">{{ f.descripcion }}</p>
+                {% endif %}
+
+                {% if f.fecha_inicio %}
+                    <p>
+                        <strong>Desde:</strong> {{ f.fecha_inicio }}
+                        {% if f.en_curso %}
+                            <span class="badge">En curso</span>
+                        {% endif %}
+                    </p>
+                {% endif %}
+
+                {% if f.fecha_fin and not f.en_curso %}
+                    <p>
+                        <strong>Hasta:</strong> {{ f.fecha_fin }}
+                    </p>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="card formation-card">
+
+                <h3>
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    Instituto Técnico Renault
+                </h3>
+
+                <p>
+                    <strong>Título:</strong> Técnico en Programación
+                </p>
+
+                <p>
+                    <strong>Desde:</strong> 2021
+                </p>
+
+                <p>
+                    <strong>Hasta:</strong> 2027
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+    
+
+    </div>
+</section>
+
+<section id="contacto" class="section">
+    <div class="container">
+
+        <h2 class="section-title">Contacto</h2>
+
+        <div class="contact-grid">
+
+            <div class="card contact-info">
+
+                <h3>Información de contacto</h3>
+
+                <p>
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <a href="mailto:{{ perfil.email if perfil and perfil.email else 'd48330381@alumnos.itr.edu.ar' }}">
+                        {{ perfil.email if perfil and perfil.email else 'd48330381@alumnos.itr.edu.ar' }}
+                    </a>
+                </p>
+
+                <p>
+                    <i class="fa-brands fa-github"></i>
+
+                    <a
+                        href="{{ perfil.github_url if perfil and perfil.github_url else 'https://github.com/francorodriguez' }}"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        {{ perfil.github_url if perfil and perfil.github_url else 'https://github.com/francorodriguez' }}
+                    </a>
+                </p>
+
+                {% if perfil and perfil.ubicacion %}
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    {{ perfil.ubicacion }}
+                </p>
+                {% endif %}
+
+            </div>
+
+
+            <div class="card contact-form-card">
+
+                <h3>Enviar mensaje</h3>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+
+                    {% if messages %}
+
+                        {% for category, message in messages %}
+
+                            <p class="flash {{ category }}">
+                                {{ message }}
+                            </p>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endwith %}
+
+
+                <!-- FORMULARIO DE CONTACTO -->
+                <form
+                    class="contact-form"
+                    method="post"
+                    action="{{ url_for('main.index') }}#contacto"
+                >
+
+                    {{ form_contacto.hidden_tag() }}
+
+                    <label for="nombre">Nombre</label>
+
+                    {{ form_contacto.nombre(
+                        id="nombre",
+                        placeholder="Tu nombre"
+                    ) }}
+
+
+                    <label for="email">Correo electrónico</label>
+
+                    {{ form_contacto.email(
+                        id="email",
+                        placeholder="tu@email.com"
+                    ) }}
+
+
+                    <label for="asunto">Asunto (opcional)</label>
+
+                    {{ form_contacto.asunto(
+                        id="asunto",
+                        placeholder="Asunto del mensaje"
+                    ) }}
+
+
+                    <label for="mensaje">Mensaje</label>
+
+                    {{ form_contacto.mensaje(
+                        id="mensaje",
+                        rows="4",
+                        placeholder="Escribe tu mensaje"
+                    ) }}
+
+
+                    {{ form_contacto.submit(class="btn btn-primary") }}
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<section id="cv" class="section section-alt">
+    <div class="container cv-section">
+
+        <h2 class="section-title">Currículum Vitae</h2>
+
+        <p>
+            Puedes descargar mi CV en formato PDF.
+        </p>
+
+        <a
+            href="{{ url_for('static', filename='docs/' ~ (perfil.cv_archivo if perfil and perfil.cv_archivo else 'cv.pdf')) }}"
+            class="btn btn-primary"
+            download
+        >
+            <i class="fa-solid fa-download"></i>
+            Descargar mi CV
+        </a>
+
+        <p class="note">
+            Currículum Vitae en formato PDF.
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}
