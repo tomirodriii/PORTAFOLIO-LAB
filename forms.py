@@ -43,7 +43,11 @@ class PerfilForm(FlaskForm):
     sobre_mi = TextAreaField("Sobre mí", validators=[Optional()])
     objetivo = TextAreaField("Objetivo", validators=[Optional()])
     email = StringField("Correo", validators=[DataRequired(), Regexp(EMAIL_LOCAL), Length(max=120)])
-    github_url = StringField("GitHub", validators=[Optional(), Length(max=255)])
+    github_url = StringField(
+        "GitHub",
+        validators=[Optional(), Length(max=255)],
+        default="https://github.com/tomirodriii",
+    )
     ubicacion = StringField("Ubicación", validators=[Optional(), Length(max=150)])
     cv_archivo = StringField("CV (archivo en static/docs)", validators=[Optional(), Length(max=255)])
     submit = SubmitField("Guardar")

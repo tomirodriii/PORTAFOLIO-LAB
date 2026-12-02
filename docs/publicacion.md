@@ -8,7 +8,7 @@
    git add .
    git commit -m "Primera versión del portfolio"
    git branch -M main
-   git remote add origin https://github.com/francorodriguez/NOMBRE_DEL_REPO.git
+   git remote add origin https://github.com/tomirodriii/NOMBRE_DEL_REPO.git
    git push -u origin main
    ```
 3. Verificar que `.env` y `.env.txt` NO se hayan subido (ya están incluidos en `.gitignore`). Usar `.env.example` como plantilla.
@@ -40,7 +40,7 @@
    mysql -h HOST -P 4000 -u USUARIO -p --ssl-mode=VERIFY_IDENTITY --ssl-ca=RUTA_CA < database/insertar_datos_externo.sql
    ```
    No usar `database/schema.sql` ni `database/insertar_datos.sql` en proveedores externos: incluyen `CREATE DATABASE`/`USE`.
-5. En Render crear **Web Service** desde `https://github.com/francorodriguez/portfolio`, rama `main`, región cercana al cluster TiDB y entorno **Python**.
+5. En Render crear **Web Service** desde `https://github.com/tomirodriii/portfolio`, rama `main`, región cercana al cluster TiDB y entorno **Python**.
 6. Configurar build y start:
    ```
    python -m pip install --upgrade pip && pip install -r requirements.txt
