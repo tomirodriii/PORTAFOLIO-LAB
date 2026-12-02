@@ -63,11 +63,13 @@ a {
 .logo {
     font-size: 1.4rem;
     font-weight: 700;
+    letter-spacing: 0.08em;
     color: var(--text);
 }
 
 .logo span {
     color: var(--primary);
+    text-shadow: 0 0 12px var(--glow);
 }
 
 .nav-links {
@@ -90,8 +92,9 @@ a {
 
 .btn-nav {
     border: 1px solid var(--primary);
-    padding: 0.3rem 0.8rem;
-    border-radius: 4px;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background-color: rgba(176, 38, 255, 0.08);
 }
 
 .menu-toggle {
@@ -110,6 +113,13 @@ a {
 
 .section-alt {
     background-color: var(--bg-alt);
+    background-image: linear-gradient(
+        180deg,
+        rgba(176, 38, 255, 0.05),
+        transparent 22%,
+        rgba(176, 38, 255, 0.03)
+    );
+    border-block: 1px solid rgba(176, 38, 255, 0.08);
 }
 
 .section-title {
@@ -118,6 +128,17 @@ a {
     margin-bottom: 0.5rem;
     color: #fff;
     text-shadow: 0 0 12px var(--glow);
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 3px;
+    margin: 0.7rem auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    box-shadow: 0 0 12px var(--glow);
 }
 
 .section-description {
@@ -144,23 +165,120 @@ a {
 
 
 .hero {
+    position: relative;
     min-height: 100vh;
     display: flex;
     align-items: center;
     padding-top: 6rem;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(176, 38, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(176, 38, 255, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 10%, transparent 72%);
+    mask-image: radial-gradient(circle at 50% 45%, #000 10%, transparent 72%);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 5%;
+    right: -10%;
+    width: min(62vw, 720px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(176, 38, 255, 0.2), transparent 66%);
+    filter: blur(22px);
+    pointer-events: none;
 }
 
 .hero-content {
+    position: relative;
+    z-index: 1;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
     align-items: center;
-    text-align: center;
+    text-align: left;
 }
 
 .hero-text {
-    max-width: 780px;
-    margin: 0 auto;
+    max-width: 620px;
+    margin: 0;
+}
+
+.hero-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 320px;
+}
+
+.hero-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(360px, 78vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        transparent,
+        var(--primary),
+        transparent 32%,
+        var(--accent),
+        transparent 68%,
+        var(--primary)
+    );
+    filter: blur(14px);
+    opacity: 0.55;
+    animation: spin 14s linear infinite;
+}
+
+.hero-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(260px, 58vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(176, 38, 255, 0.28), transparent 68%);
+    filter: blur(18px);
+}
+
+.hero-avatar {
+    position: relative;
+    z-index: 1;
+    width: min(310px, 72vw);
+    height: auto;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 26px rgba(176, 38, 255, 0.45));
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
 }
 
 .hero h1 {
@@ -187,16 +305,19 @@ a {
 
 .hero-buttons {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 1rem;
+    flex-wrap: wrap;
 }
 
 
 .btn {
     display: inline-block;
-    padding: 0.7rem 1.2rem;
-    border-radius: 6px;
-    font-weight: 500;
+    padding: 0.72rem 1.35rem;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-align: center;
     border: 1px solid var(--primary);
     cursor: pointer;
     transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
@@ -247,18 +368,37 @@ a {
 
 
 .card {
+    position: relative;
     background-color: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1.5rem;
+    border-radius: 16px;
+    padding: 1.6rem;
     box-shadow: inset 0 0 0 1px rgba(176, 38, 255, 0.04);
     transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1.5rem;
+    right: 1.5rem;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
 }
 
 .card:hover {
     transform: translateY(-4px);
     border-color: var(--primary);
     box-shadow: 0 0 22px var(--glow);
+}
+
+.card:hover::before {
+    opacity: 1;
 }
 
 .grid {
@@ -275,9 +415,24 @@ a {
 }
 
 .tech-card i {
-    font-size: 2rem;
+    display: inline-grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 0.8rem;
+    border-radius: 50%;
     color: var(--primary);
-    margin-bottom: 0.5rem;
+    font-size: 2rem;
+    background-color: rgba(176, 38, 255, 0.1);
+    border: 1px solid rgba(176, 38, 255, 0.25);
+    box-shadow: inset 0 0 18px rgba(176, 38, 255, 0.08);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.tech-card:hover i {
+    background-color: rgba(176, 38, 255, 0.18);
+    box-shadow: 0 0 18px var(--glow), inset 0 0 18px rgba(176, 38, 255, 0.15);
+    transform: translateY(-2px);
 }
 
 .tech-card h3 {
@@ -322,7 +477,7 @@ a {
 }
 
 .iframe-container iframe {
-    border-radius: 8px;
+    border-radius: 14px;
     border: 1px solid var(--border);
 }
 
@@ -351,8 +506,8 @@ a {
 .contact-form select,
 .contact-form textarea {
     width: 100%;
-    padding: 0.6rem;
-    border-radius: 6px;
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
     border: 1px solid var(--border);
     background-color: #0f0a1d;
     color: var(--text);
@@ -403,18 +558,37 @@ a {
     border-top: 1px solid var(--border);
     color: var(--text-muted);
     font-size: 0.9rem;
+    box-shadow: 0 -12px 30px rgba(176, 38, 255, 0.08);
 }
 
 @media (max-width: 900px) {
     .hero-content {
         grid-template-columns: 1fr;
+        gap: 2rem;
         text-align: center;
+    }
+    .hero-text {
+        margin: 0 auto;
+    }
+    .hero-visual {
+        order: -1;
+        min-height: auto;
+    }
+    .hero-avatar {
+        width: min(230px, 60vw);
     }
     .hero-buttons {
         justify-content: center;
     }
     .contact-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-visual::before,
+    .hero-avatar {
+        animation: none;
     }
 }
 
@@ -441,7 +615,7 @@ a {
     }
 }
 
-.flash { padding: 0.5rem 0.8rem; border-radius: 6px; margin-bottom: 0.8rem; }
+.flash { padding: 0.55rem 0.85rem; border-radius: 10px; margin-bottom: 0.8rem; }
 .flash.success { background: rgba(176,38,255,0.15); border: 1px solid var(--primary); }
 .flash.error { background: rgba(255,80,80,0.15); border: 1px solid #ff5050; color: #ffb3b3; }
 .admin-list { list-style: none; padding-left: 0; }
@@ -454,7 +628,7 @@ a {
 .admin-actions form { display: inline; margin: 0; }
 .admin-actions a, .link-action { font-size: 0.85rem; color: var(--primary); background: none; border: none; cursor: pointer; font-family: inherit; padding: 0; }
 .admin-actions a:hover, .link-action:hover { text-decoration: underline; }
-.project-image { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem; }
+.project-image { width: 100%; height: 160px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem; }
 .project-card.destacado { border-color: var(--primary); box-shadow: 0 0 20px var(--glow); }
 
 /* Detalles neón morado */

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Avatar con la letra F">
+  <defs>
+    <radialGradient id="bg" cx="32%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#2b1549"/>
+      <stop offset="55%" stop-color="#130b24"/>
+      <stop offset="100%" stop-color="#080512"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2a8ff"/>
+      <stop offset="45%" stop-color="#b026ff"/>
+      <stop offset="100%" stop-color="#6a00ff"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d16bff"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="160" cy="160" r="150" fill="url(#bg)" stroke="url(#ring)" stroke-width="4"/>
+  <circle cx="160" cy="160" r="130" fill="none" stroke="#b026ff" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="3 9"/>
+  <circle cx="160" cy="160" r="112" fill="none" stroke="#d16bff" stroke-opacity=".12" stroke-width="1"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="150" font-weight="700" fill="url(#letter)" filter="url(#glow)">F</text>
+</svg>
