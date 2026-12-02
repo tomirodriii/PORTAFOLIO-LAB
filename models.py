@@ -38,6 +38,8 @@ class Perfil(db.Model):
     objetivo = db.Column(db.Text, nullable=False)
     email = db.Column(db.String(120), nullable=False)
     github_url = db.Column(db.String(255), nullable=False)
+    instagram_url = db.Column(db.String(255), nullable=False, default="")
+    linkedin_url = db.Column(db.String(255), nullable=False, default="")
     ubicacion = db.Column(db.String(150), nullable=False)
     cv_archivo = db.Column(db.String(255), nullable=False)
     actualizado_en = db.Column(

@@ -74,6 +74,16 @@
                 </p>
 
                 <p>
+                    Además, me gusta el armado de documentos formales, tanto
+                    en Google Docs como en Microsoft Word. Disfruto
+                    estructurar la información, cuidar el formato y elaborar
+                    materiales claros, prolijos y profesionales. Soy una
+                    persona organizada, responsable y detallista, y considero
+                    que el orden y la planificación son claves para
+                    desarrollar cualquier proyecto con calidad.
+                </p>
+
+                <p>
                     Tengo conocimientos en Python, desarrollo web y bases
                     de datos, y he trabajado en proyectos utilizando
                     tecnologías como Flask y Django. También tengo interés
@@ -356,6 +366,91 @@
     </div>
 </section>
 
+
+
+<section id="licencias" class="section">
+    <div class="container">
+
+        <h2 class="section-title">Licencias y certificaciones</h2>
+
+        <p class="section-description">
+            Cursos y certificaciones que complementan mi formación.
+        </p>
+
+        <div class="card certification-card">
+
+            <h3>
+                <i class="fa-solid fa-certificate"></i>
+                Curso de Inteligencia Artificial – Tech Camp
+            </h3>
+
+            <p>
+                <strong>Institución:</strong>
+                Universidad Católica de Córdoba (UCC)
+            </p>
+
+            <p>
+                <strong>Fecha:</strong> Octubre de 2025
+            </p>
+
+            <span class="badge">Certificación</span>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+<section id="premios" class="section section-alt">
+    <div class="container">
+
+        <h2 class="section-title">Reconocimientos y premios</h2>
+
+        <p class="section-description">
+            Distinciones obtenidas por el trabajo académico y en equipo.
+        </p>
+
+        <div class="card award-card">
+
+            <h3>
+                <i class="fa-solid fa-trophy"></i>
+                Primer Puesto – Competencia Académica de Resolución y
+                Automatización de Problemas
+            </h3>
+
+            <p>
+                <strong>Expedido por:</strong>
+                Universidad Católica de Córdoba (UCC)
+            </p>
+
+            <p>
+                <strong>Fecha:</strong> Agosto de 2025
+            </p>
+
+            <span class="badge">Primer puesto</span>
+
+            <p class="award-description" style="white-space: pre-line;">
+                Obtuvimos el primer puesto en una competencia académica
+                organizada por la Universidad Católica de Córdoba, trabajando
+                en un equipo interdisciplinario conformado por estudiantes de
+                distintas instituciones (Instituto Técnico Renault, Villada,
+                Newton, entre otras).
+
+                El desafío consistía en desarrollar una solución eficiente y
+                defenderla frente a evaluadores de la empresa. Nuestro equipo
+                fue seleccionado como el mejor dentro de CNH, y posteriormente
+                presentamos la solución ante representantes y participantes de
+                todas las empresas, obteniendo el primer puesto general.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+
 <section id="contacto" class="section">
     <div class="container">
 
@@ -384,6 +479,30 @@
                         rel="noopener"
                     >
                         {{ perfil.github_url if perfil and perfil.github_url else 'https://github.com/tomirodriii' }}
+                    </a>
+                </p>
+
+                <p>
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <a
+                        href="{{ perfil.instagram_url if perfil and perfil.instagram_url else 'https://instagram.com/ttomirodrii_' }}"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        @ttomirodrii_
+                    </a>
+                </p>
+
+                <p>
+                    <i class="fa-brands fa-linkedin"></i>
+
+                    <a
+                        href="{{ perfil.linkedin_url if perfil and perfil.linkedin_url else 'https://www.linkedin.com/in/franco-tom%C3%A1s-rodriguez-967737294/' }}"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        Ver perfil de LinkedIn
                     </a>
                 </p>
 

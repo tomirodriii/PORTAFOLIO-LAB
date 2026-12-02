@@ -2,17 +2,19 @@
 
 INSERT INTO perfil (
     usuario_id, nombre_completo, titulo, presentacion, sobre_mi, objetivo,
-    email, github_url, ubicacion, cv_archivo
+    email, github_url, instagram_url, linkedin_url, ubicacion, cv_archivo
 )
 SELECT
     id,
     'Franco Tomas Rodriguez',
     'Desarrollador Junior',
     'Estudiante de Técnico en Programación interesado en el desarrollo de software y las nuevas tecnologías.',
-    'Soy Franco Tomas Rodriguez, estudiante interesado en la programación, el desarrollo de software y las nuevas tecnologías. Me considero una persona autodidacta, curiosa y con iniciativa para aprender y desarrollar nuevos proyectos.',
+    'Soy Franco Tomas Rodriguez, estudiante interesado en la programación, el desarrollo de software y las nuevas tecnologías. Me considero una persona autodidacta, curiosa y con iniciativa para aprender y desarrollar nuevos proyectos. Además, me gusta el armado de documentos formales, tanto en Google Docs como en Microsoft Word. Disfruto estructurar la información, cuidar el formato y elaborar materiales claros, prolijos y profesionales. Soy una persona organizada, responsable y detallista, y considero que el orden y la planificación son claves para desarrollar cualquier proyecto con calidad.',
     'Continuar desarrollando mis habilidades tecnológicas, participar en nuevos proyectos y construir soluciones digitales que combinen creatividad, funcionalidad e innovación.',
     'd48330381@alumnos.itr.edu.ar',
     'https://github.com/tomirodriii',
+    'https://instagram.com/ttomirodrii_',
+    'https://www.linkedin.com/in/franco-tom%C3%A1s-rodriguez-967737294/',
     'Córdoba, Argentina',
     'cv.pdf'
 FROM usuarios

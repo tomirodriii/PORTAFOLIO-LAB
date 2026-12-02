@@ -159,6 +159,8 @@ def admin_perfil():
             "sobre_mi",
             "objetivo",
             "github_url",
+            "instagram_url",
+            "linkedin_url",
             "ubicacion",
             "cv_archivo",
         ):

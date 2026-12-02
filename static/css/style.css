@@ -461,9 +461,18 @@ a {
     font-weight: 500;
 }
 
-.formation-card i {
+.formation-card i,
+.certification-card i,
+.award-card i {
     color: var(--primary);
     margin-right: 0.4rem;
+}
+
+.award-description {
+    margin-top: 1rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--primary);
+    color: var(--text-muted);
 }
 
 .iframe-container {

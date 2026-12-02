@@ -48,6 +48,16 @@ class PerfilForm(FlaskForm):
         validators=[Optional(), Length(max=255)],
         default="https://github.com/tomirodriii",
     )
+    instagram_url = StringField(
+        "Instagram",
+        validators=[Optional(), Length(max=255)],
+        default="https://instagram.com/ttomirodrii_",
+    )
+    linkedin_url = StringField(
+        "LinkedIn",
+        validators=[Optional(), Length(max=255)],
+        default="https://www.linkedin.com/in/franco-tom%C3%A1s-rodriguez-967737294/",
+    )
     ubicacion = StringField("Ubicación", validators=[Optional(), Length(max=150)])
     cv_archivo = StringField("CV (archivo en static/docs)", validators=[Optional(), Length(max=255)])
     submit = SubmitField("Guardar")
